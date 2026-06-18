@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MARVEL BATTLES</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" type="image/png" href="assets/icons/strength.png">
+</head>
+<body>
+  <section class="auth-section" id="signupSection">
+    <div class="auth-card">
+      <header class="auth-header">
+        <h1><span style="color: #f22613">MARVEL</span> <span style="color: #1e8bc3">BATTLES</span></h1>
+        <div class="gradient-line"></div>
+        <p>Become a Hero</p>
+      </header>
+
+      <div class="auth-body">
+        <form id="signupForm">
+          <div class="input-group">
+            <span class="input-label">USERNAME</span>
+            <div class="input-wrapper">
+              <img class="input-icon" src="assets/icons/person.png" alt="User" height="25">
+              <input type="text" name="username" placeholder="Tony" minlength="3" maxlength="32" required>
+            </div>
+          </div>
+
+          <div class="input-group">
+            <span class="input-label">EMAIL</span>
+            <div class="input-wrapper">
+              <img class="input-icon" src="assets/icons/email.png" alt="Email" height="25">
+              <input type="email" name="email" placeholder="tonystark@gmail.com" required>
+            </div>
+          </div>
+
+          <div class="input-group">
+            <span class="input-label">PASSWORD</span>
+            <div class="input-wrapper">
+              <img class="input-icon" src="assets/icons/lock.png" alt="Lock" height="25">
+              <input type="password" name="password" placeholder="Create password" id="signupInputPassword" minlength="6" maxlength="100" required>
+              <img class="input-eye" id="signupEye" src="assets/icons/eye-close.png" alt="Toggle Visibility" height="18">
+            </div>
+          </div>
+
+          <div class="input-group">
+            <span class="input-label">CONFIRM PASSWORD</span>
+            <div class="input-wrapper">
+              <img class="input-icon" src="assets/icons/lock.png" alt="Lock" height="25">
+              <input type="password" id="signupInputPasswordConfirm" name="confirmPassword" placeholder="Repeat password" required>
+              <img class="input-eye" id="signupEyeConfirm" src="assets/icons/eye-close.png" alt="Toggle Visibility" height="18">
+            </div>
+          </div>
+
+          <button type="submit" id="joinAvengers" class="btn-primary">Join Avengers</button>
+        </form>
+
+        <div class="auth-footer">
+          Already a hero? 
+          <button type="button" class="btn-link" id="navFromSignupToLoginBtn">Log in</button>
+        </div>
+      </div>
+    </div>
+  </section>
+  
+  <script src="../scripts/signup.js"></script>
+</body>
+</html>

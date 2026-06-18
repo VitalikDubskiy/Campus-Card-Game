@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MARVEL BATTLES</title>
+    <link rel="stylesheet" href="home_style.css">
+    <link rel="stylesheet" href="game_style.css">
+    <link rel="stylesheet" href="card_style.css">
+    <link rel="icon" type="image/png" href="assets/icons/strength.png">
+</head>
+<body>
+<div class="app-layout">
+        
+        <div class="sidebar">
+            <div class="logo">
+             <span style="color: #f22613">MARVEL</span>
+             <span style="color: #1e8bc3; margin-left: 60px;">BATTLES</span>
+            </div>
+            <nav class="nav-menu" style="margin-left: 80px;">
+                <a href="/play" class="nav-item active" id="playNavMenu">Play</a>
+                <a href="/cards" class="nav-item" id="cardsNavMenu">Cards</a>
+                <a href="/profile" class="nav-item" id="profileNavMenu">Profile</a>
+                <a href="/how-to-play" class="nav-item" id="howToPlayNavMenu">How to play</a>
+            </nav>
+        </div>
+
+        <main class="main-content">
+            
+            <div id="playView" class="playView">
+                <header class="top-header">
+                    <div class="history-section" style="width: 240px; height: auto; position: fixed; top: 164px; left: 50px;">
+                        <div class="user-profile">
+                            <div class="avatar">
+                                <img src="" height="200" id="avatar" style="background-color: #f1e7be;">
+                                <div>
+                                    <span id="username" style="font-size: 1.5em; word-break: break-all;"></span>
+                                    <span id="id" style="display: none;"></span>
+                                </div>
+                            </div>
+
+                            <div class="resources stats-container">
+                                <span class="stat-badge badge-points" id="points"></span>
+                                <span class="stat-separator"> / </span>
+                                <span class="stat-badge badge-rank" id="rank"></span>
+                            </div>
+
+                            <div class="resources stats-container" style="display: none;" id="winLoseStats">
+                                <span class="stat-badge badge-win" id="headMatchWin"></span>
+                                <span class="stat-separator"> / </span>
+                                <span class="stat-badge badge-lose" id="headMatchLose"></span>
+                                <span class="stat-badge badge-winrate" id="winRate" style="display: block; margin-top: 10px;"></span>
+                            </div>
+
+
+                            <button id="playBtn" class="btn-play" 
+                            style="margin-bottom: 0; height: 50px; padding: 0; 
+                                font-size: 1.4rem; width: 100%; justify-content: center; 
+                                min-width: 0;">
+                                Play
+                            </button>
+                        </div>
+                    </div>
+                </header>
+                
+                <div style="flex-grow: 1; margin-left: 300px;">
+                    <section class="history-section">
+                        <div class="history-tabs">
+                            <button class="tab-btn active" id="myHistoryBtn">My History</button>
+                            <button class="tab-btn" id="globalHistoryBtn">Global Matches</button>
+                            <button class="tab-btn" id="leaderBoardBtn">Leader Board</button>
+                        </div>
+                        <div id="historyList" class="history-list"></div>
+                
+                        <div class="pagination-container" id="pagination"></div>
+                    </section>
+                </div>
+            </div>
+
+            <div id="cardsView" class="cards-view" style="display: none;">
+                <header class="section-header">
+                    <div class="custom-select-wrapper" id="customSortSelect">
+                        <div class="custom-select-trigger">
+                            <span class="custom-select-text">Highest Cost</span>
+                            <span class="custom-select-arrow"></span>
+                        </div>
+                        <div class="custom-options">
+                            <div class="custom-option selected" sort="cost-desc">Highest Cost</div>
+                            <div class="custom-option" sort="cost-asc">Lowest Cost</div>
+                            <div class="custom-option" sort="atk-desc">Highest Attack</div>
+                            <div class="custom-option" sort="atk-asc">Lowest Attack</div>
+                            <div class="custom-option" sort="def-desc">Highest Defense</div>
+                            <div class="custom-option" sort="def-asc">Lowest Defense</div>
+                        </div>
+                    </div>
+                    
+                    <div class="collection-stats">
+                        <span id="cardCount">Total: 0</span>
+                    </div>
+                </header>
+
+                <div class="cards-grid" id="cardsGrid"></div>
+            </div>
+
+            <div id="profileView" class="profile-view" style="display: none;">
+                 <section class="profile-section">
+                    <h2 class="section-title">Profile Settings</h2>
+                    
+                    <form>
+                        <div class="profile-content">
+                            <div class="profile-avatar-block">
+                                <div class="avatar-large">
+                                    <button type="button">
+                                        <img src="" id="avatar">
+                                        <div class="avatar-overlay">
+                                            <span>change</span>
+                                        </div>
+                                    </button>
+                                </div>
+                                <span class="profile-id" id="id"></span>
+                                <span class="profile-id" id="rank"></span>
+                                <span class="profile-id" id="points"></span>
+                            </div>
+
+                            <div id="avatarModal" class="modal">
+                                <div class="modal-content-heroes">
+                                    <div class="modal-header">
+                                        <h3>SELECT AVATAR</h3>
+                                        <span class="close-modal">&times;</span>
+                                    </div>
+                                    <div class="avatar-grid">
+                                        <img src="assets/avatars/stark.jpg" class="avatar-option" alt="Stark">
+                                        <img src="assets/avatars/doom.jpg" class="avatar-option" alt="Doom">
+                                        <img src="assets/avatars/thanos.jpg" class="avatar-option" alt="Thanos">
+                                        <img src="assets/avatars/deadpool.jpg" class="avatar-option" alt="Deadpool">
+                                        <img src="assets/avatars/groot.jpg" class="avatar-option" alt="Groot">
+                                        <img src="assets/avatars/daredevil.jpg" class="avatar-option" alt="Daredevil">
+                                        <img src="assets/avatars/spiderman.jpg" class="avatar-option" alt="Spiderman">
+                                        <img src="assets/avatars/magneto.jpg" class="avatar-option" alt="Magneto">
+                                        <img src="assets/avatars/hulk.jpg" class="avatar-option" alt="Hulk">
+                                        <img src="assets/avatars/america.jpg" class="avatar-option" alt="America">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="profile-details-block">
+                                <div class="form-group">
+                                    <label for="usernameInput" id="errorUsername">USERNAME</label>
+                                    <input type="text" id="usernameInput" class="profile-input" minlength="3" maxlength="32" placeholder="Your new username" required>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="emailInput" id="errorEmail">EMAIL</label>
+                                    <input type="email" id="emailInput" placeholder="Your new email" class="profile-input" required>
+                                </div>
+
+                                <button class="btn-save" type="submit" id="saveChanges">Save changes</button>
+                            </div>
+                        </div>
+                    </form>
+
+                    <hr class="profile-divider">
+
+                    <div class="account-actions">
+                        <button class="btn-logout" id="logoutBtn">Log out</button>
+                        <button class="btn-delete" id="deleteAccount">Delete account</button>
+                    </div>
+
+                    <div id="deleteModal" class="modal-overlay">
+                        <div class="modal-content">
+                            <h3>Delete Account</h3>
+                            <p>Are you absolutely sure? This action cannot be undone. <br> This will permanently delete your account, personal data, <br> and remove all associated information.</p>
+                            <div class="modal-actions">
+                                <button id="cancelDelete" class="btn-cancel">Cancel</button>
+                                <button id="confirmDelete" class="btn-danger">Yes, delete my account</button>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+            <div id="howToPlay" class="how-to-play-view" style="display: none;">
+                <section class="tutorial-section">
+                    <h2 class="section-title">How to Play Marvel Battles</h2>
+                    
+                    <div class="tutorial-step">
+                        <div class="tutorial-text">
+                            <h3>1. Interface & Match Setup</h3>
+                            <p>Every match starts with both players receiving up to <strong>9 Resource points</strong> and a maximum of <strong>30 HP</strong>. Your username, avatar, and active resource pool are displayed on the left.</p>
+                            <ul>
+                                <li><strong>Your Hand:</strong> You always start your turn with exactly 5 cards. You can preview or zoom in on any card by clicking the <strong>Right Mouse Button</strong>.</li>
+                                <li><strong>Decks:</strong> Both players begin the match with a standard pool of 60 cards to draw from to secure a win.</li>
+                            </ul>
+                        </div>
+                        <div class="tutorial-image">
+                            <img src="assets/icons/tutorial1.png" alt="Interface and Match Setup Overview">
+                        </div>
+                    </div>
+
+                    <hr class="profile-divider">
+
+                    <div class="tutorial-step">
+                        <div class="tutorial-text">
+                            <h3>2. Placing Cards & The Timer</h3>
+                            <p>Managing your board presence and acting quickly is the key to dominating the table.</p>
+                            <ul>
+                                <li><strong>The Battlefield Table:</strong> You can place up to <strong>9 cards</strong> on your side of the board. 1 card goes directly in the <strong>Center</strong>, and up to 4 cards can flank it on the <strong>Left</strong> and <strong>Right</strong>.</li>
+                                <li><strong>Dynamic Shifting:</strong> If one of your cards gets destroyed, the remaining cards will automatically shift positions to close the gap.</li>
+                                <li><strong>Turn Timer:</strong> Keep an eye on the clock! Each player has a strict <strong>30-second timer</strong> to complete their moves, or the turn will end automatically.</li>
+                            </ul>
+                        </div>
+                        <div class="tutorial-image">
+                            <img src="assets/icons/tutorial2.png" alt="Card Placement and Timer Guide">
+                        </div>
+                    </div>
+
+                    <hr class="profile-divider">
+
+                    <div class="tutorial-step">
+                        <div class="tutorial-text">
+                            <h3>3. Combat & Attacking Phase</h3>
+                            <p>Once your layout is set, transition into the offensive stage to break down your opponent's defenses.</p>
+                            <ul>
+                                <li><strong>Initiating Phase:</strong> Clicking the <strong>Attack</strong> button transitions you into the attacking phase. Once this begins, you can no longer play or throw down new cards.</li>
+                                <li><strong>Targeting Mechanics:</strong> Cards automatically attack the enemy targets positioned directly in front of them. </li>
+                                <li><strong>Summoning Sickness:</strong> A card placed on the current turn cannot attack immediately.</li>
+                                <li><strong>Visual Cues:</strong> Cards ready to attack will glow <span style="color: #2ecc71; font-weight: bold;">GREEN</span>. Once selected to commit an attack, they will glow <span style="color: red; font-weight: bold;">RED</span>. You can also skip attacks entirely by pressing <strong  style="color: #ffcc00">End Turn</strong>.</li>
+                            </ul>
+                        </div>
+                        <div class="tutorial-image">
+                            <img src="assets/icons/tutorial3.png" alt="Attacking Phase Mechanics">
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </main>
+        
+        <div id="gameOver">
+        </div>
+    </div>
+    
+  <script src="scripts/deck.js"></script>
+  <script src="scripts/script.js"></script>
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/scripts/match-leaders.js"></script>
+  <script src="/scripts/homes-data.js"></script>
+  <script src="/scripts/client-connections.js"></script>
+</body>
+</html>

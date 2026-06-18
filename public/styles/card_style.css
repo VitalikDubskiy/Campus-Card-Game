@@ -1,0 +1,271 @@
+.card, .deck, .placed-card, .test{
+  container-type: inline-size;
+  flex-shrink: 1;
+  z-index: 999;
+
+  width: 100%; 
+  max-width: 120px; 
+  height: auto;
+  min-height: 0px;
+  aspect-ratio: 120 / 155;
+
+  background: black;
+
+  border: none;
+  border-radius: 10px 10px 10px 10px;
+  border: 3px solid black;
+
+
+  transition: translate 0.1s ease-out;
+  cursor: grab;
+  user-select: none;
+
+  color: white;
+  position: relative;
+  overflow: hidden;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: start;
+  align-items: center;
+}
+
+.deck {
+  cursor: default;
+}
+
+.hidden, .dead {
+  visibility: hidden;
+}
+
+.placed-card {
+    cursor: default !important;
+}
+
+.card-cost-div {
+  position: absolute;
+  top: 0%;
+  left: 0%;
+  width: 20cqw;
+  height: 20cqw;
+  font-size: 12cqw;
+  
+  border-radius: 8px 0px 10px 0px;
+  
+  color: black;
+  background-color: #efc629;
+
+  display:flex;
+}
+
+.card-cost-div span {
+    display: block;
+    margin: auto auto;
+}
+
+.card-desc-div {
+  position: absolute;
+  top: 70%;
+  width: 150px;
+  background: linear-gradient(to top, 
+      rgba(0,0,0,1) 0%, 
+      rgba(0,0,0,0.9) 70%, 
+      transparent 100%);
+  padding: 5px 0px 1px 0px;
+
+  display: flex;
+  flex-direction: column-reverse;
+  align-items: center;
+  justify-content: end;
+}
+
+.card-stats-div {
+  position: absolute;
+  top: 82%;
+  background-color: black;
+  width: 120%;
+  height: 20%;
+  display: flex;
+  justify-content: space-between;
+  font-size: 15cqw;
+}
+
+.card-name-span {
+  font-size: 10cqw !important;
+}
+
+.card-health-div {
+    background-color: #d32c10;
+    border-style: solid;
+    border-color: black;
+    border-width: 3px 3px 0px 2px;
+}
+
+.card-attack-div {
+    background-color: #147fbb;
+    border-style: solid;
+    border-color: black;
+    border-width: 3px 2px 0px 3px;
+}
+
+.card-health-div, .card-attack-div {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    transform: skew(25deg);
+    width: 100px;
+}
+
+.card-stats-div div span {
+    display: block;
+    transform: skew(-25deg);
+    text-align: start;
+}
+
+.card-attack-div span {
+    margin-left: 10%;
+}
+
+.card-health-div span {
+  margin-right: 10%;
+}
+
+.cardImage, .cardCover {
+  height: 80%;
+  width: 100%;
+  object-fit: cover; 
+  object-position: center;
+}
+
+.cardCover {
+    position: absolute;
+    height: 100%;
+}
+
+.card:not(.dragging):hover {
+    transform: scale(1.05);
+    box-shadow: 0 15px 30px rgba(0,0,0,0.6);
+    z-index: 1000;
+}
+
+.wide {
+    margin-left: 125px;
+}
+
+.zoomed {
+    transform: translateY(-150px) scale(2.05) !important;
+    z-index: 1000;
+}
+
+.card.dragging {
+    position: fixed;
+    pointer-events: none;
+    z-index: 1001;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.8);
+    transform: translate(-50%, -50%);
+    transition: none;
+}
+
+.ready {
+    transform: translateY(-30px) !important;
+    box-shadow: 0px 0px 20px 3px red !important; 
+}
+
+.available {
+  box-shadow: 0px 0px 20px 3px green;
+  cursor: pointer;
+}
+
+@keyframes attackAnimation {
+  0% {
+    z-index: 10000;
+    transform: translateY(0);
+  }
+  40% {
+    transform: translateY(100px);
+  }
+
+  50% {
+    transform: translateY(100px);
+  }
+
+  53% {
+    transform: translateY(-100px);
+  }
+
+  100% {
+    transform: translateY(0);
+    z-index: 999;
+  }
+}
+
+@keyframes longAttackAnimation {
+  0% {
+    z-index: 10000;
+    transform: translateY(0);
+  }
+  40% {
+    transform: translateY(100px);
+  }
+
+  50% {
+    transform: translateY(100px);
+  }
+
+  52% {
+    transform: translateY(-360px);
+  }
+
+  100% {
+    transform: translateY(0);
+    z-index: 999;
+  }
+}
+
+@keyframes opponentAttackAnimation {
+  0% {
+    z-index: 10000;
+    transform: translateY(0);
+  }
+  40% {
+    transform: translateY(-100px);
+  }
+
+  50% {
+    transform: translateY(-100px);
+  }
+
+  53% {
+    transform: translateY(100px);
+  }
+
+  100% {
+    transform: translateY(0);
+    z-index: 999;
+  }
+}
+
+@keyframes opponentLongAttackAnimation {
+  0% {
+    z-index: 10000;
+    transform: translateY(0);
+  }
+  40% {
+    transform: translateY(-100px);
+  }
+
+  50% {
+    transform: translateY(-100px);
+  }
+
+  52% {
+    transform: translateY(360px);
+  }
+
+  100% {
+    transform: translateY(0);
+    z-index: 999;
+  }
+}

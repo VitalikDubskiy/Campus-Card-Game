@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MARVEL BATTLES</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" type="image/png" href="assets/icons/strength.png">
+</head>
+<body>
+
+  <section class="auth-section" id="loginSection">
+    <div class="auth-card">
+      <header class="auth-header">
+        <h1>
+          <span style="color: #f22613">MARVEL</span>
+          <span style="color: #1e8bc3">BATTLES</span>
+        </h1>
+        <div class="gradient-line"></div>
+        <p>Access Restricted Area</p>
+      </header>
+
+      <div class="auth-body">
+        <form id="loginForm">
+          <div class="input-group">
+            <span class="input-label">USERNAME</span>
+            <div class="input-wrapper">
+              <img class="input-icon" src="assets/icons/person.png" alt="User" height="25">
+              <input type="text" name="username" placeholder="Tony" minlength="3" maxlength="32" required>
+            </div>
+          </div>
+
+          <div class="input-group">
+            <span class="input-label">PASSWORD</span>
+            <div class="input-wrapper">
+              <img class="input-icon" src="assets/icons/lock.png" alt="Lock" height="25">
+              <input type="password" name="password" id="loginInputPassword" placeholder="Enter your password" minlength="6" maxlength="100" required>
+              <img class="input-eye" id="loginEye" src="assets/icons/eye-close.png" alt="Toggle Visibility" height="18">
+            </div>
+          </div>
+
+          <div class="form-options">
+            <button type="button" class="btn-link" style="margin-bottom: 20px;" id="navToForgotBtn">Forgot password?</button>
+          </div>
+
+          <button type="submit" id="accessSystem" class="btn-primary">ACCESS SYSTEM</button>
+        </form>
+
+        <div class="auth-footer">
+          Not a hero yet? 
+          <button type="button" class="btn-link" id="navToSignupBtn">Join the Avengers</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script src="../scripts/login.js"></script>
+</body>
+</html>

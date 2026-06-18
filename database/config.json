@@ -1,0 +1,7 @@
+{
+  "host": "localhost",
+  "user": "admin",
+  "password": "race01",
+  "database": "heroes_game",
+  "port": 3306
+}

@@ -1,0 +1,74 @@
+<div class="screen">
+  
+  <div class="opponent-side">
+    <div class="login-info">
+      <img draggable="false" id="opponent-profile-pic" class="profile-pic" src="" alt="">
+        <div class="stat-div">
+          <div>
+            <img  draggable="false" src="assets/icons/mana.png" alt="">
+            <span style="color: black" id="opponent-mana-span">1</span>
+          </div>
+          <div>
+            <img draggable="false" src="assets/icons/heart.png" alt="">
+            <span id="opponent-health-span">30</span>
+          </div>
+          <span id="opponent-name">[opponent name]</span>
+        </div>
+    </div>
+    <div id="opponent-hand" class="hand"></div>
+    <div class="card-container">
+      <div class="deck">
+        <img class="cardCover" src="/assets/cards/cover.jpg" draggable="false">
+      </div>
+      <div id="opponent-discard" class="deck">
+        <img class="cardCover" src="/assets/cards/cover.jpg" draggable="false">
+      </div>
+    </div>
+    
+  </div>
+
+  <div class="table-side">
+    <button id="turn-button">attack</button>
+    <div class="table-container">
+      <div class="popup-message"><span id="popup-message-span">Your Turn!</span></div>
+      <div class="opponent-table">
+          <div id="opponent-left-table"></div>
+          <div id="opponent-middle-table"></div>
+          <div id="opponent-right-table"></div>
+      </div>
+      <div id="timer-fill" class="timer"></div>
+      <div class="timer-value">60</div>
+      <div class="player-table">
+          <div id="player-left-table"></div>
+          <div id="player-middle-table"></div>
+          <div id="player-right-table"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="player-side">
+    <div class="login-info">
+      <img draggable="false" id="player-profile-pic" class="profile-pic" src="" alt="">
+        <div class="stat-div">
+          <div>
+            <img draggable="false" src="assets/icons/mana.png" alt="">
+            <span style="color: black" id="player-mana-span">1</span>
+          </div>
+          <div>
+            <img draggable="false" src="assets/icons/heart.png" alt="">
+            <span id="player-health-span">30</span>
+          </div>
+          <span id="player-name">[your name]</span>
+        </div>
+    </div>
+    <div id="player-hand" class="hand"></div>
+    <div id="player-card-conatiner" class="card-container">
+      <div id="player-discard" class="deck">
+        <img draggable="false" class="cardCover" src="/assets/cards/cover.jpg" draggable="false">
+      </div>
+      <div class="deck">
+        <img draggable="false" class="cardCover" src="/assets/cards/cover.jpg" draggable="false">
+      </div>
+    </div>
+  </div>
+</div>
